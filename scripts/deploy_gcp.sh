@@ -59,6 +59,9 @@ step "Building and pushing $IMAGE"
 if ! gcloud artifacts repositories describe "$REGISTRY_REPO" --location "$REGION" >/dev/null 2>&1; then
   gcloud artifacts repositories create "$REGISTRY_REPO" --repository-format docker --location "$REGION"
 fi
+# Keep the 2 newest images so storage stays inside the free 0.5 GB.
+gcloud artifacts repositories set-cleanup-policies "$REGISTRY_REPO" --location "$REGION" \
+  --policy scripts/ar-cleanup-policy.json --no-dry-run >/dev/null
 # A short-lived token avoids depending on the docker-credential-gcloud helper.
 gcloud auth print-access-token | tr -d '\r' \
   | docker login -u oauth2accesstoken --password-stdin "https://$REGION-docker.pkg.dev" >/dev/null
