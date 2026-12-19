@@ -1,0 +1,8 @@
+# Cloud Run job 'kbsync', execution kbsync-hmvsl, started by Cloud Scheduler (kbsync-daily)
+2026-12-19 09:03:48,190 INFO kbsync.scrape: Scraped 399 articles into data/articles
+2026-12-19 09:03:49,559 INFO kbsync.gemini: Using File Search store fileSearchStores/kbsynchelpcenter-cvdoef1irtzz (kbsync-help-center)
+2026-12-19 09:03:51,648 INFO kbsync: Sync complete: added=0 updated=0 skipped=399 deleted=0 failed=0
+2026-12-19 09:03:51,648 INFO kbsync: Embedded this run: 0 files, ~0 chunks (chunking 400/60 tokens, estimated)
+2026-12-19 09:03:51,648 INFO kbsync: Store now: 399 articles, ~2077 chunks; Gemini reports 399 active documents
+2026-12-19 09:03:51,648 INFO kbsync: Wrote data/last_run.json
+Container called exit(0).
