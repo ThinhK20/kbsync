@@ -1,0 +1,16 @@
+# Secrets never go into the image; pass them with -e at run time.
+.env
+.env.*
+!.env.sample
+
+.git/
+.venv/
+.claude/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+logs/
+# Scrape output is regenerated on every run.
+data/
+*.pdf
